@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nurse Jai's Year-End Care Package</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            quicksand: ['Quicksand', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              50: '#f0fdf9',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+            skysoft: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+            },
+            pinksoft: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              400: '#fb7185',
+              500: '#f43f5e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4fbf9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(186, 230, 253, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(254, 205, 211, 0.35) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(153, 246, 228, 0.35) 0px, transparent 50%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Gentle shake animation for wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Fade & pop animation for modals & screens */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle float animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes goalPop {
+      0% { transform: scale(0.96); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-goal-pop { animation: goalPop 0.35s ease-out forwards; }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(25px) scale(0.7) rotate(-8deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      100% { transform: translateY(-115vh) scale(1.25) rotate(12deg); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      z-index: 45;
+      bottom: -40px;
+      pointer-events: none;
+      animation: heartFloat 7s linear forwards;
+      filter: drop-shadow(0 5px 8px rgba(244, 63, 94, 0.12));
+    }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-reveal { animation: cardReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    /* Game canvas wrapper */
+    #gameCanvas {
+      touch-action: none;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-700 flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- =========================================================
+       1. PIN CODE LOCK SCREEN ("Authorized Personnel Only")
+       ========================================================= -->
+  <div id="lockScreen" class="w-full max-w-sm animate-pop">
+    <div id="lockCard" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl shadow-teal-100/80 border border-white p-6 sm:p-8 text-center relative overflow-hidden">
+      <!-- Top decorative lanyard bar -->
+      <div class="w-16 h-2 bg-slate-200 rounded-full mx-auto mb-5"></div>
+
+      <!-- Badge Status Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pinksoft-50 border border-pinksoft-200 text-pinksoft-500 text-xs font-semibold tracking-wide uppercase mb-4">
+        <span class="w-2 h-2 rounded-full bg-pinksoft-400 animate-pulse"></span>
+        Authorized Personnel Only
+      </div>
+
+      <!-- Avatar / Icon -->
+      <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-mint-100 via-skysoft-100 to-pinksoft-100 flex items-center justify-center shadow-inner border border-white animate-float">
+        <span class="text-4xl">👩‍⚕️</span>
+      </div>
+
+      <h1 class="text-2xl font-bold text-slate-800 leading-tight">
+        Nurse Jai's<br />Year-End Care Package
+      </h1>
+      <p class="text-sm text-slate-500 mt-1.5 mb-6">
+        Enter Passcode to Clock In
+      </p>
+
+      <!-- 4-Digit PIN Dots -->
+      <div id="pinDots" class="flex justify-center gap-4 mb-3">
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-mint-400 bg-transparent transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-mint-400 bg-transparent transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-mint-400 bg-transparent transition-all duration-200"></div>
+        <div class="pin-dot w-4 h-4 rounded-full border-2 border-mint-400 bg-transparent transition-all duration-200"></div>
+      </div>
+
+      <!-- Error / Hint Message -->
+      <p id="pinHint" class="text-xs font-medium text-pinksoft-500 min-h-[1.25rem] mb-5 transition-opacity duration-200 opacity-0">
+        Hint: A very special day in June 🎂
+      </p>
+
+      <!-- Keypad Grid -->
+      <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
+        <button data-key="1" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">1</button>
+        <button data-key="2" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">2</button>
+        <button data-key="3" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">3</button>
+        <button data-key="4" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">4</button>
+        <button data-key="5" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">5</button>
+        <button data-key="6" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">6</button>
+        <button data-key="7" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">7</button>
+        <button data-key="8" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">8</button>
+        <button data-key="9" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">9</button>
+        <button data-key="clear" class="keypad-btn h-14 rounded-2xl bg-pinksoft-50 hover:bg-pinksoft-100 active:scale-95 text-xs font-bold text-pinksoft-500 border border-pinksoft-100 shadow-sm transition-all uppercase">Clear</button>
+        <button data-key="0" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-mint-50 active:scale-95 text-xl font-bold text-slate-700 border border-slate-100 shadow-sm transition-all">0</button>
+        <button data-key="back" class="keypad-btn h-14 rounded-2xl bg-skysoft-50 hover:bg-skysoft-100 active:scale-95 text-lg font-bold text-skysoft-500 border border-skysoft-100 shadow-sm transition-all" aria-label="Backspace">⌫</button>
+      </div>
+
+      <!-- Access Granted Overlay inside card -->
+      <div id="accessGrantedOverlay" class="hidden absolute inset-0 bg-gradient-to-br from-mint-50 via-white to-skysoft-50 flex-col items-center justify-center p-6 text-center z-20">
+        <div class="w-20 h-20 rounded-full bg-mint-100 text-mint-600 flex items-center justify-center text-4xl mb-4 shadow-md animate-bounce">
+          ✅
+        </div>
+        <h2 class="text-2xl font-bold text-mint-600">Access Granted!</h2>
+        <p class="text-sm text-slate-600 mt-1">Clocking in, Future RN Jai...</p>
+        <div class="w-32 h-1.5 bg-mint-100 rounded-full overflow-hidden mt-5">
+          <div id="loadingBar" class="h-full bg-mint-400 w-0 transition-all duration-1000 ease-out rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. MAIN DASHBOARD ("Patient Chart: Jai")
+       ========================================================= -->
+  <div id="mainApp" class="hidden w-full max-w-2xl mx-auto animate-pop pb-10">
+    <!-- Top Header Card -->
+    <header class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg shadow-sky-100/70 border border-white p-5 sm:p-6 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-mint-100 to-skysoft-100 flex items-center justify-center text-3xl shadow-inner shrink-0 border border-white">
+            🩺
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-50 border border-mint-200 text-mint-600 text-[11px] font-bold uppercase tracking-wider mb-1">
+              Patient Chart: Jai
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+              Welcome, Future RN Jai! ✨
+            </h1>
+          </div>
+        </div>
+        <div class="inline-flex self-start sm:self-center items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-pinksoft-50 border border-pinksoft-200 text-pinksoft-500 text-xs font-semibold shrink-0">
+          🎁 Year-End Care Package 2026
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-5 gap-1 mt-5 p-1.5 bg-slate-100/80 rounded-2xl" role="tablist">
+        <button data-tab="messages" class="tab-btn active-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all flex items-center justify-center gap-1 bg-white text-mint-600 shadow-sm">
+          <span>💊</span>
+          <span>Daily Dose</span>
+        </button>
+        <button data-tab="game" class="tab-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all flex items-center justify-center gap-1 text-slate-500 hover:text-slate-700">
+          <span>☕</span>
+          <span>Shift Break</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all flex items-center justify-center gap-1 text-slate-500 hover:text-slate-700">
+          <span>📋</span>
+          <span>Vitals Quiz</span>
+        </button>
+        <button data-tab="wish" class="tab-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all flex items-center justify-center gap-1 text-slate-500 hover:text-slate-700">
+          <span>�</span>
+          <span>My 2027</span>
+        </button>
+        <button data-tab="memories" class="tab-btn py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold transition-all flex items-center justify-center gap-1 text-slate-500 hover:text-slate-700">
+          <span>♡</span>
+          <span>Little Loves</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         SECTION 1: "Daily Dose / Prescriptions" (Messages)
+         ========================================================= -->
+    <section id="tab-messages" class="tab-content space-y-4">
+      <div class="bg-white/80 rounded-2xl px-4 py-3 border border-white shadow-sm flex items-center gap-3">
+        <span class="text-xl">💌</span>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Pick a prescription card below whenever you need a little boost. Take as needed, <span class="font-semibold text-mint-600">Nurse Jai</span>!
+        </p>
+      </div>
+
+      <!-- Prescription Cards Grid -->
+      <div id="prescriptionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Cards are populated by JavaScript for easy editing -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3B: "Little Loves" — Nursing & Romantic Notes
+         ========================================================= -->
+    <section id="tab-memories" class="tab-content hidden">
+      <div class="relative overflow-hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-lg shadow-pink-100/60 border border-white p-5 sm:p-7">
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-pinksoft-100/60"></div>
+        <div class="relative flex items-start justify-between gap-3 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pinksoft-50 border border-pinksoft-200 text-pinksoft-500 text-[10px] font-bold uppercase tracking-wider mb-2">
+              Heart Check
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">Little Loves for Jai ♡</h2>
+            <p class="text-xs text-slate-500 mt-1">Soft reminders for the hard-working heart behind the scrubs.</p>
+          </div>
+          <div class="text-4xl animate-float">🌷</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <article class="card-reveal rounded-2xl p-4 bg-gradient-to-br from-pinksoft-50 to-white border border-pinksoft-100">
+            <span class="text-2xl">🍦</span>
+            <h3 class="mt-2 text-sm font-bold text-slate-800">You look best in a smile</h3>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">Your kindness already makes ordinary places feel warmer. Never forget how lovely that is.</p>
+          </article>
+          <article class="card-reveal rounded-2xl p-4 bg-gradient-to-br from-mint-50 to-white border border-mint-100" style="animation-delay: 0.08s">
+            <span class="text-2xl">🩺</span>
+            <h3 class="mt-2 text-sm font-bold text-slate-800">Brave with a gentle heart</h3>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">You are studying to heal people. That strength and softness together make you special.</p>
+          </article>
+          <article class="card-reveal rounded-2xl p-4 bg-gradient-to-br from-skysoft-50 to-white border border-skysoft-100" style="animation-delay: 0.16s">
+            <span class="text-2xl">🌙</span>
+            <h3 class="mt-2 text-sm font-bold text-slate-800">Even nights are for hope</h3>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">On the long, quiet nights, remember: you are getting closer than yesterday.</p>
+          </article>
+          <article class="card-reveal rounded-2xl p-4 bg-gradient-to-br from-violet-50 to-white border border-violet-100" style="animation-delay: 0.24s">
+            <span class="text-2xl">💌</span>
+            <h3 class="mt-2 text-sm font-bold text-slate-800">This page is cheering for you</h3>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">Not only for every win, but for every small step that no one else gets to see.</p>
+          </article>
+        </div>
+
+        <button id="sendLoveBtn" class="mt-5 w-full px-5 py-3 rounded-2xl bg-gradient-to-r from-pinksoft-400 to-mint-400 text-white text-sm font-bold shadow-md shadow-pink-100 active:scale-[0.98] transition-all">
+          Send a little love to the screen ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: Mini-Game 1 — "Medicine Rush" (Catch Game)
+         ========================================================= -->
+    <section id="tab-game" class="tab-content hidden">
+      <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg shadow-teal-100/70 border border-white p-4 sm:p-5">
+        <!-- Game Header / Stats -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-1.5">
+              <span>🏃‍♀️</span> Medicine Rush
+            </h2>
+            <p class="text-xs text-slate-500">Catch the good stuff, dodge the stress!</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+            <div class="px-3 py-1.5 rounded-xl bg-skysoft-50 border border-skysoft-200 text-skysoft-500">
+              Score: <span id="gameScore">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-mint-50 border border-mint-200 text-mint-600">
+              ⏱ <span id="gameTimer">30</span>s
+            </div>
+            <div id="gameLives" class="px-2.5 py-1.5 rounded-xl bg-pinksoft-50 border border-pinksoft-200 text-pinksoft-500 tracking-widest">
+              ❤️❤️❤️
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500 bg-slate-50 rounded-xl py-2 px-3 mb-3 border border-slate-100">
+          <span><strong class="text-mint-600">Catch:</strong> 🍦 💉 🩺 🩹 ❤️</span>
+          <span><strong class="text-pinksoft-500">Avoid:</strong> 😫 ⏰ 🔥</span>
+        </div>
+
+        <!-- Responsive Canvas Container -->
+        <div id="gameContainer" class="relative w-full h-[360px] sm:h-[400px] rounded-2xl overflow-hidden bg-gradient-to-b from-skysoft-50 via-white to-mint-50 border-2 border-mint-100 shadow-inner">
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Start Overlay -->
+          <div id="gameStartOverlay" class="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-10">
+            <div class="text-5xl mb-3 animate-bounce">👜</div>
+            <h3 class="text-xl font-bold text-slate-800">Ready for your Shift Break?</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-xs mt-1 mb-5">
+              Drag/swipe your nurse bag (or use ← → arrow keys) to catch essentials and avoid burnout!
+            </p>
+            <button id="startGameBtn" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-mint-400 to-skysoft-400 hover:from-mint-500 hover:to-skysoft-500 text-white font-bold shadow-lg shadow-mint-200 active:scale-95 transition-all">
+              Start 30s Shift
+            </button>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="gameOverOverlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex-col items-center justify-center p-6 text-center z-10">
+            <div id="gameOverEmoji" class="text-5xl mb-2">🎉</div>
+            <h3 id="gameOverTitle" class="text-xl font-bold text-slate-800">Shift Complete!</h3>
+            <p id="gameOverMsg" class="text-xs sm:text-sm text-slate-600 max-w-xs mt-1 mb-4">
+              Awesome job, Nurse Jai!
+            </p>
+            <div class="px-5 py-2 rounded-2xl bg-skysoft-50 border border-skysoft-200 text-skysoft-500 font-bold text-lg mb-5">
+              Final Score: <span id="finalGameScore">0</span>
+            </div>
+            <button id="restartGameBtn" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-mint-400 to-skysoft-400 hover:from-mint-500 hover:to-skysoft-500 text-white font-bold shadow-lg shadow-mint-200 active:scale-95 transition-all">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: Personalized 2027 Goal Card
+         ========================================================= -->
+    <section id="tab-wish" class="tab-content hidden">
+      <div class="relative overflow-hidden bg-gradient-to-br from-white via-mint-50 to-skysoft-50 backdrop-blur-md rounded-3xl shadow-lg shadow-mint-100/60 border border-white p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pinksoft-50 border border-pinksoft-200 text-pinksoft-500 text-[10px] font-bold uppercase tracking-wider mb-2">
+              Future RN Mission
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">Jai's 2027 Goals 🎯</h2>
+            <p class="text-xs text-slate-500 mt-1">Dream it, list it, and come back when you've made progress.</p>
+          </div>
+          <div class="text-4xl animate-float">🩺</div>
+        </div>
+
+        <div class="space-y-3">
+          <label class="block rounded-2xl bg-white/80 border border-mint-100 p-3">
+            <span class="block text-[11px] font-bold text-mint-600 mb-1.5">01 • The big milestone</span>
+            <input id="goal1" type="text" maxlength="80" placeholder="e.g. Pass the NLE with confidence" class="goal-input w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400" />
+          </label>
+          <label class="block rounded-2xl bg-white/80 border border-skysoft-100 p-3">
+            <span class="block text-[11px] font-bold text-skysoft-500 mb-1.5">02 • A healthy habit</span>
+            <input id="goal2" type="text" maxlength="80" placeholder="e.g. Take real breaks and sleep properly" class="goal-input w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400" />
+          </label>
+          <label class="block rounded-2xl bg-white/80 border border-pinksoft-100 p-3">
+            <span class="block text-[11px] font-bold text-pinksoft-500 mb-1.5">03 • A joy to keep close</span>
+            <input id="goal3" type="text" maxlength="80" placeholder="e.g. Celebrate every small win" class="goal-input w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400" />
+          </label>
+        </div>
+
+        <div class="mt-4 mb-2 flex items-center justify-between text-[11px] font-bold text-slate-500">
+          <span id="goalStatus">0 of 3 goals saved</span>
+          <span id="goalPercent">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div id="goalProgress" class="h-full w-0 rounded-full bg-gradient-to-r from-mint-400 via-skysoft-400 to-pinksoft-400 transition-all duration-500"></div>
+        </div>
+
+        <button id="saveGoalsBtn" class="w-full px-5 py-3 rounded-2xl bg-gradient-to-r from-mint-500 to-skysoft-500 text-white text-sm font-bold shadow-md shadow-mint-100 active:scale-[0.98] transition-all">
+          Save My 2027 Mission
+        </button>
+        <p id="goalSavedMsg" class="hidden mt-3 text-center text-xs font-semibold text-mint-600 animate-goal-pop">
+          Saved on this device! Your future RN self will be proud. 💚
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: Mini-Game 2 — "Quick Vitals Quiz"
+         ========================================================= -->
+    <section id="tab-quiz" class="tab-content hidden">
+      <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg shadow-pink-100/60 border border-white p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-1.5">
+              <span>📋</span> Quick Vitals Quiz
+            </h2>
+            <p class="text-xs text-slate-500">5 lighthearted nursing trivia questions</p>
+          </div>
+          <span id="quizProgressBadge" class="px-3 py-1 rounded-full bg-mint-50 border border-mint-200 text-mint-600 text-xs font-bold">
+            1 / 5
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-mint-400 to-skysoft-400 w-1/5 transition-all duration-300 rounded-full"></div>
+        </div>
+
+        <!-- Question Area -->
+        <div id="quizQuestionArea">
+          <h3 id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-800 mb-4 leading-snug">
+            Loading question...
+          </h3>
+          <div id="quizOptions" class="space-y-2.5">
+            <!-- Options injected via JS -->
+          </div>
+          <!-- Feedback Note -->
+          <div id="quizFeedback" class="hidden mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium border">
+          </div>
+          <div class="mt-5 flex justify-end">
+            <button id="nextQuestionBtn" class="hidden px-6 py-2.5 rounded-xl bg-mint-500 hover:bg-mint-600 text-white text-sm font-bold shadow-md active:scale-95 transition-all">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Quiz Result Area -->
+        <div id="quizResultArea" class="hidden text-center py-4">
+          <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-mint-100 via-skysoft-100 to-pinksoft-100 flex items-center justify-center text-5xl shadow-md border-4 border-white">
+            🏅
+          </div>
+          <div class="inline-block px-4 py-1 rounded-full bg-mint-100 text-mint-600 text-xs font-bold uppercase tracking-wider mb-2">
+            Future RN Certified
+          </div>
+          <h3 class="text-2xl font-bold text-slate-800">
+            You scored <span id="quizFinalScore" class="text-mint-600">5</span> / 5!
+          </h3>
+          <p id="quizFinalMsg" class="text-sm text-slate-600 max-w-sm mx-auto mt-2 mb-6 leading-relaxed">
+            No doubt about it, Jai—you've got the brains and the heart to be an amazing nurse!
+          </p>
+          <button id="restartQuizBtn" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-skysoft-400 to-mint-400 text-white font-bold text-sm shadow-md active:scale-95 transition-all">
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 mt-6">
+      Made with lots of care for <span class="font-semibold text-mint-600">Jai</span> • Year-End 2026 🩺
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MESSAGE MODAL POPUP
+       ========================================================= -->
+  <div id="messageModal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="messageModalCard" class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-white p-6 sm:p-7 relative animate-pop">
+      <button id="closeModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-pinksoft-100 text-slate-500 hover:text-pinksoft-500 flex items-center justify-center font-bold transition-colors" aria-label="Close message">
+        ✕
+      </button>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-50 border border-mint-200 text-mint-600 text-[11px] font-bold uppercase tracking-wider mb-3">
+        Rx • Prescription Card
+      </div>
+      <div class="flex items-center gap-3 mb-3">
+        <span id="modalIcon" class="text-3xl">💊</span>
+        <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+          Title
+        </h3>
+      </div>
+      <div class="h-px w-full bg-gradient-to-r from-mint-200 via-skysoft-200 to-pinksoft-200 mb-4"></div>
+      <p id="modalBody" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+        Message content
+      </p>
+      <div class="mt-6 flex items-center justify-between text-xs text-slate-400">
+        <span>Dosage: Read whenever needed</span>
+        <button id="closeModalBtn2" class="px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-600 text-white font-bold shadow-sm active:scale-95 transition-all">
+          Got it!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+       ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       EASY-TO-EDIT PRESCRIPTION MESSAGES
+       You can freely edit the titles, icons, and messages below!
+    ----------------------------------------------------------- */
+    const PRESCRIPTIONS = [
+      {
+        id: 'tired',
+        icon: '🛌',
+        badge: 'Rx #001 • Rest & Recharge',
+        colorClass: 'from-skysoft-50 to-white border-skysoft-200 hover:border-skysoft-400',
+        badgeClass: 'bg-skysoft-100 text-skysoft-500',
+        title: "Open when you're tired from duty",
+        message:
+          "Hey Jai,\n\nHuminga ka muna nang malalim. I know how exhausting those long shifts, case studies, and sleepless nights can be. Pero sobrang nakakaproud ka.\n\nIt's totally okay to rest. Drink water, eat something good, and let yourself recharge. Your patients—and your future self—will thank you for taking care of yourself too. Laban lang, future RN! 💙"
+      },
+      {
+        id: 'doubt',
+        icon: '🌟',
+        badge: 'Rx #002 • Confidence Boost',
+        colorClass: 'from-mint-50 to-white border-mint-200 hover:border-mint-400',
+        badgeClass: 'bg-mint-100 text-mint-600',
+        title: "Open when you doubt yourself",
+        message:
+          "Nurse Jai,\n\nIf you ever feel like hindi mo kaya or parang ang hirap na, remember how far you've already come. Every quiz you passed, every retdem you survived, at lahat ng early morning calls—you handled them.\n\nHindi kailangan maging perfect agad. You are learning, growing, and becoming the kind of nurse people will feel safe with. Tiwala lang sa sarili mo, kasi ako sobrang naniniwala sa'yo. 🩺✨"
+      },
+      {
+        id: 'smile',
+        icon: '🍦',
+        badge: 'Rx #003 • Instant Smile',
+        colorClass: 'from-pinksoft-50 to-white border-pinksoft-200 hover:border-pinksoft-400',
+        badgeClass: 'bg-pinksoft-100 text-pinksoft-500',
+        title: "Open when you need a smile",
+        message:
+          "Quick reminder:\n\n1. You have a great smile (gamitin mo madalas!).\n2. Deserve mo ng masarap na ice cream today.\n3. May taong nagpapasalamat na nakilala ka niya at laging rooting for you.\n\nHope this tiny website made your day a little lighter and brighter! 😊💖"
+      },
+      {
+        id: 'exam',
+        icon: '📚',
+        badge: 'Rx #004 • Exam Strength',
+        colorClass: 'from-skysoft-50 to-white border-skysoft-200 hover:border-skysoft-400',
+        badgeClass: 'bg-skysoft-100 text-skysoft-500',
+        title: "Open before a big exam",
+        message:
+          "Before you open that test paper, breathe first, Jai.\n\nYou do not need to know everything at once. Trust the hours you studied, read carefully, and give yourself permission to pause before each question.\n\nA calm mind can do amazing things. Kaya mo 'to—and may a small miracle help guide every answer! 📖✨"
+      },
+      {
+        id: 'busy',
+        icon: '🌷',
+        badge: 'Rx #005 • A Gentle Pause',
+        colorClass: 'from-pinksoft-50 via-white to-mint-50 border-pinksoft-200 hover:border-pinksoft-400',
+        badgeClass: 'bg-pinksoft-100 text-pinksoft-500',
+        title: "Open on an overwhelming day",
+        message:
+          "Jai, do just the next kind and necessary thing.\n\nYou do not have to solve every problem today. One chapter, one assignment, one patient note, one meal, and one deep breath at a time.\n\nThe world is lucky to have a future nurse as caring and thoughtful as you. Be gentle with the person doing all this work—be gentle with yourself. 🌷"
+      },
+      {
+        id: 'proud',
+        icon: '🏅',
+        badge: 'Rx #006 • Proud Of You',
+        colorClass: 'from-mint-50 to-white border-mint-200 hover:border-mint-400',
+        badgeClass: 'bg-mint-100 text-mint-600',
+        title: "Open when you forget your progress",
+        message:
+          "Look how much you have become.\n\nYou have survived difficult concepts, tiring duties, nervous presentations, and days that asked more of you than you thought you had.\n\nThat is not luck. That is courage, discipline, and heart. Keep going, future RN—you have already made the people around you proud. 🩺💚"
+      },
+      {
+        id: 'yearend',
+        icon: '🎆',
+        badge: 'Rx #004 • Special Year-End',
+        colorClass: 'from-mint-50 via-skysoft-50 to-pinksoft-50 border-mint-200 hover:border-pinksoft-300',
+        badgeClass: 'bg-white text-slate-600 border border-slate-200',
+        title: "My Year-End Message for You",
+        message:
+          "Happy Year-End, Jai! 🎉\n\nThank you for working so hard this year and for bringing your warmth and kindness wherever you go. I made this simple care package because I wanted to give you something light, fun, and uniquely yours bago matapos ang taon.\n\nHere's to more wins, smoother shifts, less stress, and being one step closer to that RN license in 2027. Always cheering for you! 🥂💚"
+      }
+    ];
+
+    /* -----------------------------------------------------------
+       1. PIN CODE LOCK SCREEN LOGIC
+    ----------------------------------------------------------- */
+    const CORRECT_PIN = '0616';
+    let enteredPin = '';
+
+    const lockScreen = document.getElementById('lockScreen');
+    const lockCard = document.getElementById('lockCard');
+    const mainApp = document.getElementById('mainApp');
+    const pinDots = document.querySelectorAll('.pin-dot');
+    const pinHint = document.getElementById('pinHint');
+    const accessGrantedOverlay = document.getElementById('accessGrantedOverlay');
+    const loadingBar = document.getElementById('loadingBar');
+
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.remove('bg-transparent');
+          dot.classList.add('bg-mint-400', 'scale-110');
+        } else {
+          dot.classList.add('bg-transparent');
+          dot.classList.remove('bg-mint-400', 'scale-110');
+        }
+      });
+    }
+
+    function handlePinInput(key) {
+      if (accessGrantedOverlay.classList.contains('flex')) return;
+
+      if (key === 'clear') {
+        enteredPin = '';
+        updatePinDots();
+        pinHint.classList.add('opacity-0');
+        return;
+      }
+
+      if (key === 'back') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+        return;
+      }
+
+      if (/^[0-9]$/.test(key) && enteredPin.length < 4) {
+        enteredPin += key;
+        updatePinDots();
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === CORRECT_PIN) {
+            // Correct PIN! Show transition
+            pinHint.classList.add('opacity-0');
+            accessGrantedOverlay.classList.remove('hidden');
+            accessGrantedOverlay.classList.add('flex');
+            setTimeout(() => { loadingBar.style.width = '100%'; }, 50);
+
+            setTimeout(() => {
+              lockScreen.classList.add('hidden');
+              mainApp.classList.remove('hidden');
+            }, 1250);
+          } else {
+            // Wrong PIN! Shake & show hint
+            lockCard.classList.remove('animate-shake');
+            void lockCard.offsetWidth; // trigger reflow
+            lockCard.classList.add('animate-shake');
+            pinHint.classList.remove('opacity-0');
+
+            setTimeout(() => {
+              enteredPin = '';
+              updatePinDots();
+            }, 450);
+          }
+        }
+      }
+    }
+
+    document.querySelectorAll('.keypad-btn').forEach(btn => {
+      btn.addEventListener('click', () => handlePinInput(btn.dataset.key));
+    });
+
+    // Physical keyboard support for PIN screen
+    window.addEventListener('keydown', (e) => {
+      if (lockScreen.classList.contains('hidden')) return;
+      if (e.key >= '0' && e.key <= '9') {
+        handlePinInput(e.key);
+      } else if (e.key === 'Backspace') {
+        handlePinInput('back');
+      } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
+        handlePinInput('clear');
+      }
+    });
+
+    /* -----------------------------------------------------------
+       2. TAB NAVIGATION LOGIC
+    ----------------------------------------------------------- */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-white', 'text-mint-600', 'shadow-sm');
+          b.classList.add('text-slate-500');
+        });
+        btn.classList.add('bg-white', 'text-mint-600', 'shadow-sm');
+        btn.classList.remove('text-slate-500');
+
+        tabContents.forEach(content => content.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+        // Resize canvas if switching to game tab
+        if (target === 'game') {
+          setTimeout(resizeGameCanvas, 30);
+        }
+      });
+    });
+
+    /* -----------------------------------------------------------
+       3. DAILY DOSE / PRESCRIPTION CARDS & MODAL
+    ----------------------------------------------------------- */
+    const prescriptionGrid = document.getElementById('prescriptionGrid');
+    const messageModal = document.getElementById('messageModal');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    PRESCRIPTIONS.forEach((rx, index) => {
+      const card = document.createElement('button');
+      card.className = `card-reveal text-left p-5 rounded-3xl bg-gradient-to-br ${rx.colorClass} border-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex flex-col justify-between group`;
+      card.style.animationDelay = `${index * 0.07}s`;
+      card.innerHTML = `
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-3 ${rx.badgeClass}">
+            ${rx.badge}
+          </span>
+          <div class="flex items-start gap-3">
+            <span class="text-3xl group-hover:scale-110 transition-transform">${rx.icon}</span>
+            <h3 class="text-base font-bold text-slate-800 leading-snug">
+              ${rx.title}
+            </h3>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-mint-600">
+          <span>Tap to open prescription</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        modalIcon.textContent = rx.icon;
+        modalTitle.textContent = rx.title;
+        modalBody.textContent = rx.message;
+        messageModal.classList.remove('hidden');
+      });
+      prescriptionGrid.appendChild(card);
+    });
+
+    function closeModal() {
+      messageModal.classList.add('hidden');
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalBtn2').addEventListener('click', closeModal);
+    messageModal.addEventListener('click', (e) => {
+      if (e.target === messageModal) closeModal();
+    });
+
+    /* -----------------------------------------------------------
+       4. PERSONALIZED 2027 GOAL CARD
+    ----------------------------------------------------------- */
+    const goalInputs = document.querySelectorAll('.goal-input');
+    const goalStatus = document.getElementById('goalStatus');
+    const goalPercent = document.getElementById('goalPercent');
+    const goalProgress = document.getElementById('goalProgress');
+    const saveGoalsBtn = document.getElementById('saveGoalsBtn');
+    const goalSavedMsg = document.getElementById('goalSavedMsg');
+
+    function updateGoalProgress() {
+      const filled = Array.from(goalInputs).filter(input => input.value.trim()).length;
+      const percent = Math.round((filled / goalInputs.length) * 100);
+      goalStatus.textContent = `${filled} of ${goalInputs.length} goals written`;
+      goalPercent.textContent = `${percent}%`;
+      goalProgress.style.width = `${percent}%`;
+    }
+
+    try {
+      const savedGoals = JSON.parse(localStorage.getItem('jai2027Goals'));
+      if (savedGoals && Array.isArray(savedGoals)) {
+        goalInputs.forEach((input, index) => { input.value = savedGoals[index] || ''; });
+      }
+    } catch (error) {
+      // Keep the goal card usable if local storage is unavailable.
+    }
+    updateGoalProgress();
+
+    goalInputs.forEach(input => input.addEventListener('input', () => {
+      goalSavedMsg.classList.add('hidden');
+      updateGoalProgress();
+    }));
+
+    saveGoalsBtn.addEventListener('click', () => {
+      const goals = Array.from(goalInputs).map(input => input.value.trim());
+      try {
+        localStorage.setItem('jai2027Goals', JSON.stringify(goals));
+      } catch (error) {
+        // Saving can still be shown as a reminder for this session.
+      }
+      goalSavedMsg.classList.remove('hidden');
+      saveGoalsBtn.textContent = 'Mission Saved ✓';
+      setTimeout(() => { saveGoalsBtn.textContent = 'Save My 2027 Mission'; }, 1600);
+      updateGoalProgress();
+    });
+
+    /* -----------------------------------------------------------
+       5. MINI-GAME 1: "MEDICINE RUSH" (CATCH GAME)
+    ----------------------------------------------------------- */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const gameContainer = document.getElementById('gameContainer');
+    const gameScoreEl = document.getElementById('gameScore');
+    const gameTimerEl = document.getElementById('gameTimer');
+    const gameLivesEl = document.getElementById('gameLives');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const restartGameBtn = document.getElementById('restartGameBtn');
+    const gameStartOverlay = document.getElementById('gameStartOverlay');
+    const gameOverOverlay = document.getElementById('gameOverOverlay');
+    const finalGameScoreEl = document.getElementById('finalGameScore');
+    const gameOverTitleEl = document.getElementById('gameOverTitle');
+    const gameOverMsgEl = document.getElementById('gameOverMsg');
+    const gameOverEmojiEl = document.getElementById('gameOverEmoji');
+
+    const GOOD_ITEMS = ['🍦', '💉', '🩺', '🩹', '❤️'];
+    const BAD_ITEMS = ['😫', '⏰', '🔥'];
+
+    let gameRunning = false;
+    let gameLoopId = null;
+    let spawnTimer = 0;
+    let countdownInterval = null;
+
+    let score = 0;
+    let lives = 3;
+    let timeLeft = 30;
+    let items = [];
+    let floatingTexts = [];
+
+    const player = {
+      x: 150,
+      y: 300,
+      width: 64,
+      height: 50,
+      speed: 7
+    };
+
+    const keys = { left: false, right: false };
+
+    function resizeGameCanvas() {
+      const rect = gameContainer.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      player.y = canvas.height - 58;
+      if (player.x > canvas.width - player.width) {
+        player.x = Math.max(0, canvas.width / 2 - player.width / 2);
+      }
+    }
+    window.addEventListener('resize', resizeGameCanvas);
+
+    // Keyboard controls
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+    });
+
+    // Touch & Mouse drag controls
+    function movePlayerToClientX(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      const targetX = clientX - rect.left - player.width / 2;
+      player.x = Math.max(0, Math.min(canvas.width - player.width, targetX));
+    }
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!gameRunning) return;
+      e.preventDefault();
+      movePlayerToClientX(e.touches[0].clientX);
+    }, { passive: false });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (!gameRunning) return;
+      movePlayerToClientX(e.clientX);
+    });
+
+    function updateLivesUI() {
+      gameLivesEl.textContent = lives > 0 ? '❤️'.repeat(lives) : '🤍';
+    }
+
+    function spawnItem() {
+      const isGood = Math.random() < 0.72;
+      const list = isGood ? GOOD_ITEMS : BAD_ITEMS;
+      const emoji = list[Math.floor(Math.random() * list.length)];
+      const size = 28;
+      items.push({
+        x: Math.random() * (canvas.width - size * 2) + size,
+        y: -25,
+        emoji,
+        isGood,
+        speed: 2.3 + Math.random() * 2.1 + (30 - timeLeft) * 0.04,
+        size
+      });
+    }
+
+    function startGame() {
+      resizeGameCanvas();
+      score = 0;
+      lives = 3;
+      timeLeft = 30;
+      items = [];
+      floatingTexts = [];
+      spawnTimer = 0;
+      player.x = canvas.width / 2 - player.width / 2;
+
+      gameScoreEl.textContent = score;
+      gameTimerEl.textContent = timeLeft;
+      updateLivesUI();
+
+      gameStartOverlay.classList.add('hidden');
+      gameOverOverlay.classList.add('hidden');
+      gameOverOverlay.classList.remove('flex');
+      gameRunning = true;
+
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        if (!gameRunning) return;
+        timeLeft--;
+        gameTimerEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          endGame('time');
+        }
+      }, 1000);
+
+      cancelAnimationFrame(gameLoopId);
+      gameLoop();
+    }
+
+    function endGame(reason) {
+      gameRunning = false;
+      clearInterval(countdownInterval);
+      cancelAnimationFrame(gameLoopId);
+
+      finalGameScoreEl.textContent = score;
+      if (reason === 'lives') {
+        gameOverEmojiEl.textContent = '🫂';
+        gameOverTitleEl.textContent = 'Take a Breather!';
+        gameOverMsgEl.textContent = 'Too much stress on that shift! Rest up and try again, Jai.';
+      } else {
+        gameOverEmojiEl.textContent = '🎉';
+        gameOverTitleEl.textContent = 'Shift Complete!';
+        gameOverMsgEl.textContent = score >= 15
+          ? 'Wow, top-notch multitasking, Future RN Jai!'
+          : 'Great job surviving the rush! Want to beat your score?';
+      }
+
+      gameOverOverlay.classList.remove('hidden');
+      gameOverOverlay.classList.add('flex');
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Keyboard movement
+      if (keys.left) player.x = Math.max(0, player.x - player.speed);
+      if (keys.right) player.x = Math.min(canvas.width - player.width, player.x + player.speed);
+
+      // Spawn falling items
+      spawnTimer++;
+      if (spawnTimer > 38) {
+        spawnItem();
+        spawnTimer = 0;
+      }
+
+      // Update & draw falling items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        item.y += item.speed;
+
+        ctx.font = `${item.size}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.emoji, item.x, item.y);
+
+        // Collision detection with player bag
+        const hitX = item.x > player.x - 8 && item.x < player.x + player.width + 8;
+        const hitY = item.y > player.y - 8 && item.y < player.y + player.height;
+
+        if (hitX && hitY) {
+          if (item.isGood) {
+            score += 1;
+            gameScoreEl.textContent = score;
+            floatingTexts.push({ x: item.x, y: item.y, text: '+1', color: '#0d9488', life: 30 });
+          } else {
+            lives -= 1;
+            updateLivesUI();
+            floatingTexts.push({ x: item.x, y: item.y, text: '-1 ❤️', color: '#f43f5e', life: 35 });
+            if (lives <= 0) {
+              endGame('lives');
+              return;
+            }
+          }
+          items.splice(i, 1);
+          continue;
+        }
+
+        if (item.y > canvas.height + 30) {
+          items.splice(i, 1);
+        }
+      }
+
+      // Draw floating pop texts
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 1.2;
+        ft.life -= 1;
+        ctx.globalAlpha = Math.max(0, ft.life / 30);
+        ctx.font = 'bold 16px Quicksand, sans-serif';
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.globalAlpha = 1;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+
+      // Draw Nurse Bag / Player
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(player.x, player.y, player.width, player.height - 6, 14);
+      } else {
+        ctx.rect(player.x, player.y, player.width, player.height - 6);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '28px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('👜', player.x + player.width / 2, player.y + (player.height - 6) / 2);
+
+      gameLoopId = requestAnimationFrame(gameLoop);
+    }
+
+    startGameBtn.addEventListener('click', startGame);
+    restartGameBtn.addEventListener('click', startGame);
+
+    /* -----------------------------------------------------------
+       5. MINI-GAME 2: "QUICK VITALS QUIZ"
+    ----------------------------------------------------------- */
+    const QUIZ_QUESTIONS = [
+      {
+        q: "What is the normal resting heart rate for a healthy adult?",
+        options: ["40–60 bpm", "60–100 bpm", "100–130 bpm", "120–150 bpm"],
+        answer: 1,
+        note: "Tama! 60–100 bpm—unless you're running late for duty, then it's definitely higher! 😄"
+      },
+      {
+        q: "Which organ is the largest organ in the human body?",
+        options: ["Liver", "Brain", "Skin", "Lungs"],
+        answer: 2,
+        note: "Nice one! The skin protects us every day—just like you protect your patients. ✨"
+      },
+      {
+        q: "What is the average normal human body temperature in Celsius?",
+        options: ["35.0 °C", "37.0 °C", "38.5 °C", "39.0 °C"],
+        answer: 1,
+        note: "Spot on! Around 36.5°C–37.5°C (average 37.0°C). Easy peasy for a future RN!"
+      },
+      {
+        q: "Which blood type is known as the 'Universal Donor' (red blood cells)?",
+        options: ["AB+", "A-", "O-", "B+"],
+        answer: 2,
+        note: "Correct! O-negative saves the day in emergencies. 🩸"
+      },
+      {
+        q: "What is the #1 most important prescription for a hardworking nursing student like Jai?",
+        options: ["Skip meals to study", "More panic", "Rest, ice cream & self-care", "Zero sleep"],
+        answer: 2,
+        note: "100% correct! Alagaan mo rin ang sarili mo, Jai. You deserve the best care too! 💚"
+      }
+    ];
+
+    let currentQ = 0;
+    let quizScore = 0;
+    let answered = false;
+
+    const quizProgressBadge = document.getElementById('quizProgressBadge');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const quizQuestionArea = document.getElementById('quizQuestionArea');
+    const quizQuestionText = document.getElementById('quizQuestionText');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+    const quizResultArea = document.getElementById('quizResultArea');
+    const quizFinalScore = document.getElementById('quizFinalScore');
+    const quizFinalMsg = document.getElementById('quizFinalMsg');
+    const restartQuizBtn = document.getElementById('restartQuizBtn');
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUIZ_QUESTIONS[currentQ];
+      quizProgressBadge.textContent = `${currentQ + 1} / ${QUIZ_QUESTIONS.length}`;
+      quizProgressBar.style.width = `${((currentQ + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      quizQuestionText.textContent = item.q;
+      quizOptions.innerHTML = '';
+      quizFeedback.classList.add('hidden');
+      nextQuestionBtn.classList.add('hidden');
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl bg-slate-50 hover:bg-mint-50 border-2 border-slate-100 hover:border-mint-200 text-sm font-semibold text-slate-700 transition-all active:scale-[0.99]';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => selectAnswer(idx, btn));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx, selectedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = QUIZ_QUESTIONS[currentQ];
+      const allBtns = quizOptions.querySelectorAll('button');
+
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.remove('bg-slate-50', 'border-slate-100');
+          btn.classList.add('bg-mint-50', 'border-mint-400', 'text-mint-700');
+        }
+      });
+
+      if (selectedIdx === item.answer) {
+        quizScore++;
+        quizFeedback.className = 'mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium border bg-mint-50 border-mint-200 text-mint-700';
+        quizFeedback.textContent = `✅ ${item.note}`;
+      } else {
+        selectedBtn.classList.remove('bg-slate-50', 'border-slate-100');
+        selectedBtn.classList.add('bg-pinksoft-50', 'border-pinksoft-400', 'text-pinksoft-600');
+        quizFeedback.className = 'mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium border bg-pinksoft-50 border-pinksoft-200 text-pinksoft-600';
+        quizFeedback.textContent = `💡 Almost! ${item.note}`;
+      }
+
+      quizFeedback.classList.remove('hidden');
+      nextQuestionBtn.textContent = currentQ === QUIZ_QUESTIONS.length - 1 ? 'See My Results →' : 'Next Question →';
+      nextQuestionBtn.classList.remove('hidden');
+    }
+
+    nextQuestionBtn.addEventListener('click', () => {
+      currentQ++;
+      if (currentQ < QUIZ_QUESTIONS.length) {
+        loadQuestion();
+      } else {
+        quizQuestionArea.classList.add('hidden');
+        quizResultArea.classList.remove('hidden');
+        quizFinalScore.textContent = quizScore;
+        quizFinalMsg.textContent = quizScore >= 4
+          ? "No doubt about it, Jai—you've got the brains and the heart to be an amazing nurse! Keep shining in 2027!"
+          : "Still 100% Future RN Certified in my book! Thank you for playing and working so hard this year!";
+      }
+    });
+
+    restartQuizBtn.addEventListener('click', () => {
+      currentQ = 0;
+      quizScore = 0;
+      quizResultArea.classList.add('hidden');
+      quizQuestionArea.classList.remove('hidden');
+      loadQuestion();
+    });
+
+    // Initialize quiz on load
+    loadQuestion();
+  </script>
+</body>
+</html>
