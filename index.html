@@ -34,13 +34,26 @@
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 10% 10%, rgba(186, 230, 253, 0.55), transparent 35%),
-        radial-gradient(circle at 90% 10%, rgba(254, 205, 211, 0.48), transparent 35%),
-        radial-gradient(circle at 50% 100%, rgba(153, 246, 228, 0.48), transparent 38%),
-        #f4fbf9;
+        linear-gradient(rgba(244, 251, 249, 0.72), rgba(244, 251, 249, 0.82)),
+        url("mcqueen.jpg") center 48% / cover no-repeat;
       background-attachment: fixed;
       -webkit-tap-highlight-color: transparent;
     }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(8px);
+      pointer-events: none;
+      opacity: .45;
+    }
+    body::before { left: -140px; bottom: -120px; background: #99f6e4; }
+    body::after { right: -150px; top: -130px; background: #fecdd3; }
+    body.app-open { justify-content: flex-start; }
     button, input { font: inherit; }
     button { cursor: pointer; }
     .hidden { display: none !important; }
@@ -81,13 +94,42 @@
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, .95);
       border-radius: 24px;
-      box-shadow: 0 16px 36px rgba(71, 112, 111, .12);
+      box-shadow: 0 18px 50px rgba(71, 112, 111, .12), 0 2px 8px rgba(71, 112, 111, .04);
+      backdrop-filter: blur(14px);
     }
 
     /* Lock screen */
-    #lockScreen { width: min(384px, 100%); }
-    #lockCard { padding: 28px 24px 32px; text-align: center; position: relative; overflow: hidden; }
-    .lanyard { width: 64px; height: 8px; border-radius: 999px; background: #e2e8f0; margin: 0 auto 18px; }
+    #lockScreen { width: min(420px, 100%); }
+    #lockCard {
+      padding: 24px 28px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0, rgba(204, 251, 241, .68), transparent 28%),
+        rgba(255, 255, 255, .94);
+    }
+    #lockCard::before,
+    #lockCard::after {
+      content: "✦";
+      position: absolute;
+      color: #99f6e4;
+      font-size: 18px;
+      opacity: .85;
+    }
+    #lockCard::before { left: 28px; top: 82px; }
+    #lockCard::after { right: 32px; top: 118px; color: #fecdd3; }
+    #lockCard .lanyard::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 7px;
+      margin-left: 20px;
+      border-radius: 999px;
+      background: #ef4444;
+      box-shadow: 16px 0 0 #facc15;
+    }
+    .lanyard { width: 68px; height: 7px; border-radius: 999px; background: linear-gradient(90deg,#e2e8f0,#cbd5e1); margin: 0 auto 16px; }
     .status-pill, .tag, .badge {
       display: inline-flex;
       align-items: center;
@@ -100,8 +142,9 @@
     }
     .status-pill { padding: 6px 12px; color: #e11d48; background: #fff1f2; border: 1px solid #fecdd3; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #fb7185; }
+    .status-pill { box-shadow: 0 6px 16px rgba(225, 29, 72, .08); }
     .avatar {
-      width: 80px; height: 80px; margin: 16px auto;
+      width: 88px; height: 88px; margin: 14px auto;
       border-radius: 22px; display: grid; place-items: center;
       font-size: 40px;
       background: linear-gradient(135deg, #ccfbf1, #e0f2fe, #ffe4e6);
@@ -147,8 +190,8 @@
     #loadingBar { height: 100%; width: 0; border-radius: inherit; background: #2dd4ba; transition: width 1s ease-out; }
 
     /* Dashboard */
-    #mainApp { width: min(672px, 100%); padding-bottom: 40px; }
-    .header { margin-bottom: 20px; padding: 20px; }
+    #mainApp { width: min(760px, 100%); padding-bottom: 40px; }
+    .header { margin-bottom: 20px; padding: 18px 20px 20px; }
     .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .identity { display: flex; align-items: center; gap: 14px; }
     .stethoscope {
@@ -158,10 +201,23 @@
     }
     .patient-label { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #f0fdf9; border: 1px solid #99f6e4; color: #0d9488; font-size: 10px; font-weight: 900; text-transform: uppercase; }
     .header h1 { margin: 5px 0 0; font-size: 22px; color: #1e293b; }
-    .year-tag { flex-shrink: 0; padding: 8px 12px; border-radius: 16px; background: #fff1f2; border: 1px solid #fecdd3; color: #e11d48; font-size: 12px; font-weight: 700; }
+    .year-tag {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.78) 25%, transparent 25%) 0 0 / 8px 8px,
+        linear-gradient(315deg, rgba(255,255,255,.78) 25%, transparent 25%) 0 0 / 8px 8px,
+        #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #e11d48;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(225,29,72,.08);
+    }
     .tabs {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-      margin-top: 18px; padding: 6px; border-radius: 18px; background: rgba(241,245,249,.9);
+      margin-top: 16px; padding: 5px; border-radius: 18px; background: rgba(241,245,249,.88);
     }
     .tab-btn {
       min-height: 44px; padding: 8px 4px; border: 0; border-radius: 12px;
@@ -170,7 +226,7 @@
     }
     .tab-btn span { display: block; }
     .tab-btn:active { transform: scale(.96); }
-    .tab-btn.active-tab { background: white; color: #0d9488; box-shadow: 0 4px 12px rgba(51,65,85,.08); }
+    .tab-btn.active-tab { background: white; color: #0d9488; box-shadow: 0 4px 12px rgba(51,65,85,.08), inset 0 -2px 0 #99f6e4; }
     .tab-content { animation: popIn .36s cubic-bezier(.16,1,.3,1) both; }
 
     /* Daily dose */
@@ -179,10 +235,10 @@
       padding: 12px 16px; border: 1px solid white; border-radius: 16px;
       background: rgba(255,255,255,.78); color: var(--muted); font-size: 13px;
     }
-    .prescription-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .prescription-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .prescription-card {
-      min-height: 190px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 18px; border: 2px solid; border-radius: 22px;
+      min-height: 188px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 16px; border: 1.5px solid; border-radius: 20px;
       animation: cardReveal .45s cubic-bezier(.16,1,.3,1) both;
       transition: transform .18s, box-shadow .18s;
     }
@@ -291,6 +347,10 @@
     .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; color: #94a3b8; font-size: 10px; }
     #closeModalBtn2 { padding: 9px 18px; border: 0; border-radius: 12px; background: #14b8a6; color: white; font-weight: 900; }
     .floating-heart { position: fixed; z-index: 45; bottom: -40px; pointer-events: none; font-size: 22px; animation: heartRise 7s linear forwards; }
+
+    @media (max-width: 720px) and (min-width: 561px) {
+      .prescription-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     @media (max-width: 560px) {
       body { padding: 10px; justify-content: flex-start; }
@@ -469,7 +529,7 @@
       { icon:"📚", badge:"Rx #004 • Exam Strength", theme:"sky", title:"Open before a big exam", message:"Before you open that test paper, breathe first, Jai.\n\nYou do not need to know everything at once. Trust the hours you studied, read carefully, and give yourself permission to pause before each question.\n\nA calm mind can do amazing things. Kaya mo 'to—and may a small miracle help guide every answer! 📖✨" },
       { icon:"🌷", badge:"Rx #005 • A Gentle Pause", theme:"pink", title:"Open on an overwhelming day", message:"Jai, do just the next kind and necessary thing.\n\nYou do not have to solve every problem today. One chapter, one assignment, one patient note, one meal, and one deep breath at a time.\n\nThe world is lucky to have a future nurse as caring and thoughtful as you. Be gentle with the person doing all this work—be gentle with yourself. 🌷" },
       { icon:"🏅", badge:"Rx #006 • Proud Of You", theme:"mint", title:"Open when you forget your progress", message:"Look how much you have become.\n\nYou have survived difficult concepts, tiring duties, nervous presentations, and days that asked more of you than you thought you had.\n\nThat is not luck. That is courage, discipline, and heart. Keep going, future RN—you have already made the people around you proud. 🩺💚" },
-      { icon:"🎆", badge:"Rx #004 • Special Year-End", theme:"special", title:"My Year-End Message for You", message:"Happy Year-End, Jai! 🎉\n\nThank you for working so hard this year and for bringing your warmth and kindness wherever you go. I made this simple care package because I wanted to give you something light, fun, and uniquely yours bago matapos ang taon.\n\nHere's to more wins, smoother shifts, less stress, and being one step closer to that RN license in 2027. Always cheering for you! 🥂💚" }
+      { icon:"🎆", badge:"Rx #007 • Special Year-End", theme:"special", title:"My Year-End Message for You", message:"Happy Year-End, Jai! 🎉\n\nThank you for working so hard this year and for bringing your warmth and kindness wherever you go. I made this simple care package because I wanted to give you something light, fun, and uniquely yours bago matapos ang taon.\n\nHere's to more wins, smoother shifts, less stress, and being one step closer to that RN license in 2027. Always cheering for you! 🥂💚" }
     ];
 
     const CORRECT_PIN = "0616";
@@ -496,7 +556,12 @@
             pinHint.classList.remove("visible");
             accessOverlay.classList.remove("hidden");
             setTimeout(() => loadingBar.style.width = "100%", 50);
-            setTimeout(() => { lockScreen.classList.add("hidden"); mainApp.classList.remove("hidden"); }, 1250);
+            setTimeout(() => {
+              lockScreen.classList.add("hidden");
+              mainApp.classList.remove("hidden");
+              document.body.classList.add("app-open");
+              window.scrollTo(0, 0);
+            }, 1250);
           } else {
             lockCard.classList.remove("animate-shake"); void lockCard.offsetWidth; lockCard.classList.add("animate-shake");
             pinHint.classList.add("visible");
